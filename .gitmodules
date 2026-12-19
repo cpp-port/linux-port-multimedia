@@ -1,12 +1,12 @@
-[submodule "id3lib"]
-	path = id3lib
-	url = https://github.com/cpp-port/id3lib.git
-	branch = main
 [submodule "ffmpeg"]
 	path = ffmpeg
-	url = https://github.com/cpp-port/ffmpeg.git
+	url = ../ffmpeg.git
+	branch = main
+[submodule "id3lib"]
+	path = id3lib
+	url = ../id3lib.git
 	branch = main
 [submodule "mpg123"]
 	path = mpg123
-	url = https://github.com/cpp-port/mpg123.git
+	url = ../mpg123.git
 	branch = main
