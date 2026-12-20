@@ -29,7 +29,7 @@ formula_hash(ffmpeg 6.1.6 ffmpeg_hash)
 formula_hash(mpg123 1.32.9 mpg123_hash)
 ExternalProject_Add(ffmpeg_build
     URL "${FFMPEG_ARCHIVE}" URL_HASH "SHA256=${ffmpeg_hash}"
-    INSTALL_DIR "${MULTIMEDIA_SDK}"
+    INSTALL_DIR "${MULTIMEDIA_SDK}/ffmpeg"
     CONFIGURE_COMMAND <SOURCE_DIR>/configure --prefix=<INSTALL_DIR> --libdir=<INSTALL_DIR>/lib
         "--cc=${CMAKE_C_COMPILER}" --enable-shared --disable-static --disable-programs
         --disable-doc --disable-autodetect --disable-x86asm --disable-avdevice --disable-avfilter
@@ -39,7 +39,7 @@ ExternalProject_Add(ffmpeg_build
 
 ExternalProject_Add(mpg123_build
     URL "${MPG123_ARCHIVE}" URL_HASH "SHA256=${mpg123_hash}"
-    INSTALL_DIR "${MULTIMEDIA_SDK}"
+    INSTALL_DIR "${MULTIMEDIA_SDK}/mpg123"
     CONFIGURE_COMMAND "${CMAKE_COMMAND}" -E env "CC=${CMAKE_C_COMPILER}"
         <SOURCE_DIR>/configure --prefix=<INSTALL_DIR> --libdir=<INSTALL_DIR>/lib
         --enable-shared --disable-static --disable-components --enable-libmpg123 --with-audio=dummy
