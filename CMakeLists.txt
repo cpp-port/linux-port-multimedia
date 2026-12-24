@@ -69,7 +69,12 @@ ExternalProject_Add(ffmpeg_build
     BUILD_COMMAND "${MULTIMEDIA_MAKE}" -j "${MULTIMEDIA_JOBS}"
     INSTALL_COMMAND "${MULTIMEDIA_MAKE}" install)
 
+# Preserve the release timestamps so make uses the generated Autotools files.
+if(POLICY CMP0135)
+    set(mpg123_archive_options DOWNLOAD_EXTRACT_TIMESTAMP TRUE)
+endif()
 ExternalProject_Add(mpg123_build
+    ${mpg123_archive_options}
     URL "${MPG123_ARCHIVE}" URL_HASH "SHA256=${mpg123_hash}"
     INSTALL_DIR "${MPG123_INSTALL_DIR}"
     CONFIGURE_COMMAND "${CMAKE_COMMAND}" -E env "CC=${CMAKE_C_COMPILER}"
